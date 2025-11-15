@@ -129,11 +129,48 @@ Matrix Matrix::operator*(const Matrix& other) const {
 }
 
 
+Matrix Matrix::operator*(double scalar) const{
+    Matrix result(rows,cols);
+    for(size_t i=0;i<rows;i++){
+        for(size_t j=0;j<cols;j++){
+            result.data[i][j] = data[i][j] * scalar;
+        }
+    }
+    return result;
+}
 
 
+bool Matrix::operator==(const Matrix& other) const {
+        if (rows != other.rows || cols != other.cols){
+            return false;
+        }
+        
+        for(size_t i=0;i<rows;i++){
+            for(size_t j=0;j<cols;j++){
+                if(data[i][j] != other.data[i][j]){
+                    return false;
+                }
+            }
+        }
+        return true;
+}
 
+double Matrix::operator()(size_t r,size_t c){
+    if(r >= rows || c>= cols){
+        throw std::invalid_argument("Out of order");
+    }
+    return data[r][c];
+}
 
-
+Matrix Matrix::transpose() const{
+    Matrix result(rows,cols);
+    for(size_t i=0;i<rows;i++){
+        for(size_t j=0;j<cols;j++){
+            result.data[j][i] = data[i][j];
+        }
+    }
+    return result;
+}
 
 std::ostream& operator<<(std::ostream& cout,const Matrix& matrix){
     for(int i=0;i<matrix.rows;i++){

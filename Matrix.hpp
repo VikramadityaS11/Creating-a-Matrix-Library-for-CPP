@@ -20,6 +20,10 @@ public:
     Matrix operator+(const Matrix& other) const;
     Matrix operator-(const Matrix& other) const;
     Matrix operator*(const Matrix& other) const;
+    Matrix operator*(double scalar) const;
+    bool operator==(const Matrix& other) const;
+    double operator()(size_t r,size_t c);
+    Matrix transpose() const;
 
     
     friend std::ostream& operator<<(std::ostream& cout,const Matrix& matrix);
